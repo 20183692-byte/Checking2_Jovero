@@ -81,15 +81,20 @@
   .qty button { width:40px; height:40px; border:1px solid var(--ink); background:var(--cream); font:inherit; font-size:1.1rem; cursor:pointer; }
   .qty .remove { width:auto; padding:0 12px; margin-left:auto; font-size:.85rem; border-color:var(--line); }
   .qty output { min-width:28px; text-align:center; font-weight:700; }
+  #order-form { padding:14px; gap:8px; max-width:300px; font-size:.9rem; }
+  #order-form h3 { font-size:1.25rem; margin:0; }
+  #order-form input { min-height:38px; }
+  #order-form .btn { min-height:40px; padding:0 18px; }
+  #order-form .error { min-height:1.2em; font-size:.85rem; }
   .grand { border-top:1px solid var(--ink); padding-top:8px; font-size:1.15rem; margin-top:8px; }
   .error { color:#8a0000; font-weight:700; min-height:1.4em; margin:0; }
   .confirm { border-radius:14px; background:var(--cream); border:3px dashed var(--ink); padding:24px; margin-top:32px; }
 
-  footer { background:var(--ink); color:#fff; padding:48px 0 24px; }
-  footer p, footer li { color:#ddd; }
-  footer ul { list-style:none; margin:0; padding:0; }
-  footer .logo { width:80px; height:80px; border-radius:50%; margin-bottom:12px; }
-  .legal { margin-top:32px; padding-top:16px; border-top:1px solid #555; color:#bbb; font-size:.9rem; }
+  /* Footer: always visible, like the header */
+  body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+  footer { position:fixed; left:0; right:0; bottom:0; z-index:5; background:#000; color:#fff; border-top:3px double #fff; padding:12px 0; font-size:.9rem; }
+  footer .info { color:#fff; }
+  footer .logo { width:48px; height:48px; border-radius:50%; }
 
   @media (max-width:760px) {
     section { padding:48px 0; }
@@ -99,6 +104,9 @@
     nav ul { flex-wrap:nowrap; overflow-x:auto; gap:20px; scrollbar-width:none; }
     nav a { white-space:nowrap; }
     .btn.small, .qty button { min-height:44px; }
+    body { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
+    footer { padding:8px 0 calc(8px + env(safe-area-inset-bottom)); }
+    footer .hide-sm { display:none; }
   }
 </style>
 </head>
@@ -190,7 +198,7 @@
           </div>
           <button class="btn ghost small" type="button" id="clear" hidden>Clear order</button>
         </div>
-        <form class="card" id="order-form" style="padding:24px" novalidate>
+        <form class="card" id="order-form" novalidate>
           <h3>Pickup details</h3>
           <label for="f-name"><strong>Name for the order</strong></label>
           <input id="f-name" type="text" autocomplete="name">
@@ -238,18 +246,11 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="grid cols-3">
-      <div>
-        <div class="ph logo"><img src="assests/images/JohnAct1.jpg" alt="RanCafe"></div>
-        <p>Follow for more!</p>
-      </div>
-      <div><h3>Contact</h3>
-        <ul><li>+6391-111-1133</li><li>Rancafe@gmail.com</li><li>Cainta Rizal</li></ul></div>
-      <div><h3>Follow</h3>
-        <ul><li>Instagram</li><li>Facebook</li><li>TikTok</li></ul></div>
-    </div>
-    <div class="legal">© 2026 Rancafe. All rights reserved.</div>
+  <div class="wrap nav">
+    <div class="ph logo"><img src="assests/images/JohnAct1.jpg" alt="RanCafe"></div>
+    <span class="info">+6391-111-1133 &middot; Rancafe@gmail.com &middot; Cainta Rizal</span>
+    <span class="info hide-sm">Instagram &middot; Facebook &middot; TikTok</span>
+    <span class="info">&copy; 2026 Rancafe</span>
   </div>
 </footer>
 
